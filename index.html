@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วรากร มณเฑียรทอง — Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --speed: .5s;
+            --font-d: 'Noto Sans Thai', sans-serif;
+            --font-m: 'JetBrains Mono', monospace;
+            --font-s: 'Syne', sans-serif;
+        }
+        [data-theme="dark"] {
+            --bg: #0A0A0F; --bg2: #101018; --fg: #F1F1F5; --muted: #8A8A99; --accent: #38BDF8;
+            --accent2: #818CF8; --accent-glow: rgba(56,189,248,.1); --card: #131319; --card-h: #191925;
+            --border: rgba(245, 245, 240, 0.08); --code-bg: #0F0F16; --shadow: rgba(0,0,0,.65);
+            --tag-bg: rgba(56,189,248,.07); --tag-fg: #38BDF8; --dot-c: #1F1F2B;
+        }
+        [data-theme="light"] {
+            --bg: #FFFFFF; --bg2: #F2F2F2; --fg: #000000; --muted: #4B5563; --accent: #0369A1;
+            --accent2: #6D28D9; --accent-glow: rgba(3,105,161,.07); --card: #FFFFFF; --card-h: #F5F5F5;
+            --border: rgba(0, 0, 0, 0.1); --code-bg: #F2F2F2; --shadow: rgba(0,0,0,.08);
+            --tag-bg: rgba(3,105,161,.06); --tag-fg: #0369A1; --dot-c: #E0E0E0;
+        }
+        [data-theme="rainbow"] {
+            --bg: #0A0A0F; --bg2: #101018; --fg: #F1F1F5; --muted: #8A8A99; --accent: #FF3CAC;
+            --accent2: #38BDF8; --accent-glow: rgba(255,60,172,.12); --card: #131319; --card-h: #191925;
+            --border: rgba(245, 245, 240, 0.12); --code-bg: #0F0F16; --shadow: rgba(0,0,0,.65);
+            --tag-bg: rgba(255,60,172,.08); --tag-fg: #FF3CAC; --dot-c: #1F1F2B;
+            --rainbow: linear-gradient(90deg, #ff3cac, #ff9a3c, #f9f871, #3cff9a, #3cd9ff, #6a5cff, #ff3cac);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, .t-all { transition: background-color var(--speed) ease, color var(--speed) ease, border-color var(--speed) ease, box-shadow var(--speed) ease; }
+        body { background: var(--bg); color: var(--fg); font-family: var(--font-d); line-height: 1.8; overflow-x: hidden; }
+        
+        body::before {
+            content: ''; position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+            opacity: 0.05; pointer-events: none; z-index: 1; mix-blend-mode: overlay;
+        }
+
+        #progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); z-index: 9999; width: 0; box-shadow: 0 0 14px var(--accent-glow); transition: width .08s linear; }
+        .dot-grid { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .25; background-image: radial-gradient(circle at 1px 1px, var(--dot-c) 1px, transparent 0); background-size: 40px 40px; }
+        #glow { position: fixed; width: 600px; height: 600px; border-radius: 50%; background: var(--accent-glow); filter: blur(140px); pointer-events: none; z-index: 0; transform: translate(-50%, -50%); }
+        [data-theme="rainbow"] body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9998; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,.02) 2px, rgba(255,255,255,.02) 4px); }
+
+        /* RAINBOW THEME EFFECTS */
+        @keyframes rainbow-run { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        [data-theme="rainbow"] h1, [data-theme="rainbow"] h2 {
+            background-image: var(--rainbow);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+            animation: rainbow-run 4s linear infinite;
+        }
+        [data-theme="rainbow"] .hero-line,
+        [data-theme="rainbow"] #progress {
+            background: var(--rainbow); background-size: 200% auto;
+            animation: rainbow-run 3s linear infinite;
+        }
+        [data-theme="rainbow"] .stat-num {
+            background-image: var(--rainbow); background-size: 200% auto;
+            animation: rainbow-run 4s linear infinite;
+        }
+        
+        /* แก้ไขส่วนเส้นขอบ Rainbow ให้โค้งมนและตรงกรอบ */
+        [data-theme="rainbow"] .card:hover, [data-theme="rainbow"] .stat-box:hover,
+        [data-theme="rainbow"] .contact-link:hover, [data-theme="rainbow"] .profile-extra-card:hover {
+            border: 2px solid transparent !important;
+            background-image: linear-gradient(var(--card-h), var(--card-h)), var(--rainbow);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            animation: rainbow-run 3s linear infinite;
+        }
+
+        [data-theme="rainbow"] .nav-container { border-image: var(--rainbow) 1; }
+        [data-theme="rainbow"] header { border-image: var(--rainbow) 1; }
+        [data-theme="rainbow"] .logo-mark { background: var(--rainbow); background-size: 200% auto; animation: rainbow-run 3s linear infinite; box-shadow: 0 0 12px var(--accent); }
+        
+        .cursor { display: inline-block; width: 3px; height: 1.1em; background: var(--accent); margin-left: 3px; vertical-align: text-bottom; animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .stage { display: grid; grid-template-columns: 1fr 300px; align-items: stretch; min-height: 100vh; position: relative; z-index: 2; }
+        .content-area { min-height: 100vh; }
+
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease, background-color var(--speed) ease, border-color var(--speed) ease; cursor: pointer; }
+        .card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 24px 48px var(--shadow), 0 0 30px var(--accent-glow); background: var(--card-h); border-color: var(--accent); }
+        .card .card-img { overflow: hidden; } .card .card-img img { transition: transform .5s ease; } .card:hover .card-img img { transform: scale(1.06); }
+        
+        .gh-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; border: 1px solid var(--border); border-radius: 20px; font-family: var(--font-m); font-size: .78rem; color: var(--muted); background: var(--card); }
+        .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .72rem; font-family: var(--font-m); background: var(--tag-bg); color: var(--tag-fg); }
+        .profile-label { font-family: var(--font-m); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 2px; }
+        .profile-value { font-size: 0.9rem; color: var(--fg); font-weight: 500; }
+        .fade-up { opacity: 0; transform: translateY(32px); transition: opacity .65s ease, transform .65s ease; } .fade-up.vis { opacity: 1; transform: translateY(0); }
+        .hero-line { width: 60px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; }
+        .stat-box { text-align: center; padding: 1.25rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); transition: all .3s ease; }
+        .stat-box:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 20px var(--accent-glow); }
+        .stat-num { font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-family: var(--font-m); }
+        
+        .contact-link { display: flex; align-items: center; gap: 14px; padding: 16px 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); text-decoration: none; color: var(--fg); transition: all .3s ease; }
+        .contact-link:hover { border-color: var(--accent); background: var(--card-h); transform: translateX(6px); }
+        
+        .profile-extra-card { padding: 1.25rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); border-left: 4px solid var(--accent); transition: all .3s ease; }
+        .profile-extra-card:hover { border-color: var(--accent); background: var(--card-h); transform: translateY(-2px); }
+
+        .metric-card { flex: 1; padding: 1.25rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+        .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 8px; font-size: .8rem; font-weight: 600; background: var(--tag-bg); color: var(--tag-fg); border: 1px solid var(--border); }
+
+        .theme-sw { position: relative; width: 78px; height: 30px; border-radius: 15px; background: var(--bg2); border: 1px solid var(--border); cursor: pointer; display: flex; align-items: center; padding: 0 5px; }
+        .theme-knob { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); transition: transform .45s cubic-bezier(.68,-.55,.265,1.55); display: flex; align-items: center; justify-content: center; }
+        .theme-knob svg { width: 12px; height: 12px; color: var(--bg); }
+        [data-theme="light"] .theme-knob { transform: translateX(0); } [data-theme="dark"] .theme-knob { transform: translateX(24px); } [data-theme="rainbow"] .theme-knob { transform: translateX(48px); background: var(--rainbow); background-size: 200% auto; animation: rainbow-run 3s linear infinite; }
+
+        /* RIGHT SIDE NAVIGATION */
+        .nav-container { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--border); background: rgba(10, 14, 23, 0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 40px 0; z-index: 100; }
+        .logo { font-family: var(--font-s); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--fg); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo-mark { width: 10px; height: 10px; background: var(--accent); border-radius: 1px; transform: rotate(45deg); box-shadow: 0 0 12px var(--accent); }
+        
+        .nav-menu { list-style: none; margin: 0; padding: 24px 0; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .nav-link { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; text-decoration: none; color: var(--muted); font-family: var(--font-d); font-size: 15px; font-weight: 600; transition: color 0.4s ease; position: relative; overflow: hidden; }
+        .nav-link .num { font-family: var(--font-m); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
+        .nav-link .label { flex: 1; margin-left: 16px; transition: transform 0.4s ease; }
+        
+        .nav-link::before { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 100%; background: var(--accent); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 0; opacity: 0.15; }
+        .nav-link::after { content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 0; background: var(--accent); box-shadow: 0 0 12px var(--accent); transition: height 0.3s ease; z-index: 2; }
+        .nav-link > * { position: relative; z-index: 1; }
+        
+        .nav-link:hover { color: var(--accent); }
+        .nav-link:hover::before { width: 100%; }
+        .nav-link:hover .label { transform: translateX(6px); }
+        .nav-link.active { color: var(--accent); font-weight: 700; }
+        .nav-link.active::after { height: 70%; }
+        .nav-link.active::before { width: 100%; opacity: 0.08; }
+
+        .corner { position: absolute; width: 12px; height: 12px; color: var(--muted); opacity: 0.3; pointer-events: none; }
+        .corner::before, .corner::after { content: ''; position: absolute; background: currentColor; }
+        .corner::before { width: 100%; height: 1px; top: 50%; left: 0; }
+        .corner::after { width: 1px; height: 100%; left: 50%; top: 0; }
+        .corner-tl { top: 12px; left: 12px; } .corner-bl { bottom: 12px; left: 12px; }
+
+        @media (max-width: 1024px) {
+            .stage { grid-template-columns: 1fr; }
+            .nav-container { height: auto; width: 100%; border-left: none; border-bottom: 1px solid var(--border); position: fixed; top: 0; padding: 12px 24px; flex-direction: row; align-items: center; }
+            .nav-menu, .nav-footer, .corner { display: none !important; }
+            .content-area { pt-20; }
+        }
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .grid-projects, .skill-grid, .profile-extra-grid-layout { grid-template-columns: 1fr !important; }
+        }
+        ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; } ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+    </style>
+</head>
+<body>
+
+<div id="progress" role="progressbar"></div>
+<div class="dot-grid" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+
+<div class="stage">
+    
+    <!-- LEFT CONTENT AREA -->
+    <div class="content-area">
+        
+        <!-- HEADER / TOPBAR -->
+        <header class="w-full border-b border-[var(--border)] px-8 py-4 flex justify-between items-center bg-[var(--bg)] sticky top-0 lg:relative lg:bg-transparent z-40">
+            <div class="flex items-center gap-4">
+                <span class="text-xs font-mono tracking-widest text-[var(--muted)] uppercase hidden sm:inline">WARAKORN MONTEANTONG — PORTFOLIO</span>
+                <div class="flex items-center gap-1 text-xs text-[var(--muted)]">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-ping"></span>
+                    <span>พร้อมสำหรับการฝึกงาน</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="gh-btn">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="font-mono text-xs text-[var(--fg)]" id="star-count">135</span>
+                    </div>
+                </div>
+                <div class="theme-sw" id="theme-toggle" role="button" tabindex="0" aria-label="สลับธีม">
+                    <div class="theme-knob"><svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. HOME & PROFILE SECTION -->
+        <section id="home" class="max-w-5xl mx-auto px-8 pt-24 pb-20 target-section">
+            <div class="hero-line mb-6 fade-up"></div>
+            <h1 class="fade-up font-extrabold tracking-tight max-w-3xl" style="font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2;">
+                <span id="typewriter"></span><span class="cursor"></span>
+            </h1>
+            <p class="fade-up mt-6 text-[var(--muted)] text-base max-w-xl leading-relaxed">
+                นักศึกษา ปวส.1 สาขาเทคโนโลยีคอมพิวเตอร์ วิทยาลัยเทคนิคยะลา หลงใหลในสถาปัตยกรรมคอมพิวเตอร์, การประกอบและการจัดระเบียบอุปกรณ์ Hardware, การพัฒนาเฟิร์มแวร์ไมโครคอนโทรลเลอร์ IoT (ESP32) และงานดิจิทัลอาร์ตเชิงสร้างสรรค์
+            </p>
+            <div class="fade-up badge-row mt-4">
+                <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 6 3 6 3s3 0 6-3v-5"/></svg>นักศึกษา ปวส.1</span>
+                <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>วิทยาลัยเทคนิคยะลา</span>
+            </div>
+            
+            <div class="fade-up flex flex-wrap items-center gap-4 mt-8">
+                <a href="#work" class="bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] text-[var(--bg)] px-6 py-3 rounded-lg font-bold text-sm hover:opacity-90 transition transform hover:-translate-y-0.5">ดูผลงานของผม</a>
+                <a href="resume.pdf" download class="border border-[var(--border)] text-[var(--fg)] px-6 py-3 rounded-lg font-bold text-sm hover:bg-[var(--card-h)] hover:border-[var(--accent)] transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    ดาวน์โหลด Resume (PDF)
+                </a>
+                <a href="#contact" class="text-sm font-medium hover:text-[var(--accent)] flex items-center gap-2 transition ml-2">ติดต่อผม <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            </div>
+
+            <!-- PROFILE CARD -->
+            <div class="mt-24 border-t border-[var(--border)] pt-16">
+                <div class="flex flex-col lg:flex-row gap-12 items-start">
+                    <div class="w-32 h-32 rounded-full border border-[var(--border)] overflow-hidden bg-[var(--card)] flex-shrink-0 shadow-lg mx-auto lg:mx-0">
+                        <img src="pro.jpg" alt="วรากร มณเฑียรทอง" class="w-full h-full object-cover">
+                    </div>
+                    <div class="w-full">
+                        <div class="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold mb-1">About Me</div>
+                        <h2 class="text-xl font-bold mb-3 text-[var(--fg)] text-center lg:text-left">นายวรากร มณเฑียรทอง (สตัง)</h2>
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-6 text-center lg:text-left max-w-xl mx-auto lg:mx-0">
+                            นักศึกษาแผนกเทคโนโลยีคอมพิวเตอร์ ที่ชื่นชอบการลงมือทำจริง สนุกกับการแก้ไขปัญหาหน้างานของระบบคอมพิวเตอร์และวงจรไฟฟ้า มีทักษะครอบคลุมทั้งการออกแบบฮาร์ดแวร์เบื้องต้น การต่อวงจรควบคุมระยะไกล และขยายขีดจำกัดสู่งานดีไซน์ภาพลักษณ์แบรนด์และ AI Content
+                        </p>
+                        
+                        <!-- Structured Personal Details Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--border)] pt-6">
+                            <div>
+                                <span class="profile-label">ชื่อ-นามสกุล</span>
+                                <span class="profile-value">นายวรากร มณเฑียรทอง</span>
+                            </div>
+                            <div>
+                                <span class="profile-label">ชื่อเล่น</span>
+                                <span class="profile-value">สตัง</span>
+                            </div>
+                            <div>
+                                <span class="profile-label">วันเดือนปีเกิด</span>
+                                <span class="profile-value">12 มกราคม 2551</span>
+                            </div>
+                            <div>
+                                <span class="profile-label">อายุ</span>
+                                <span class="profile-value">18 ปี</span>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <span class="profile-label">ข้อมูลทั่วไป</span>
+                                <span class="profile-value">เชื้อชาติ: ไทย | สัญชาติ: ไทย | ศาสนา: พุทธ | หมู่เลือด: B</span>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <span class="profile-label">ที่อยู่ปัจจุบัน</span>
+                                <span class="profile-value">บ้านเลขที่ 3 หมู่ที่ 4 ตำบลทุ่งพลา อำเภอโคกโพธิ์ จังหวัดปัตตานี</span>
+                            </div>
+                        </div>
+
+                        <!-- NEW ADDITIONS: MOTTO, HOBBIES & GOALS EXTRA GRID -->
+                        <div class="profile-extra-grid-layout grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-[var(--border)]">
+                            <div class="profile-extra-card sm:col-span-2" style="border-left-color: var(--accent2);">
+                                <span class="profile-label text-[var(--accent2)] font-bold flex items-center gap-1.5">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    คติประจำใจ (Motto)
+                                </span>
+                                <p class="text-sm font-semibold text-[var(--fg)] mt-1 italic">
+                                    "ถ้าไม่ลองก้าวเดินออกไปซักก้าว ก็ไม่มีวันรู้หรอกว่าข้างหน้ามีอะไรรออยู่ — หนทางยาวไกล แต่อย่าหยุดพัฒนาตนเอง"
+                                </p>
+                            </div>
+
+                            <div class="profile-extra-card">
+                                <span class="profile-label text-[var(--accent)] font-bold flex items-center gap-1.5">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                                    งานอดิเรก (Hobbies)
+                                </span>
+                                <ul class="text-xs text-[var(--muted)] mt-2 space-y-1.5 list-disc list-inside">
+                                    <li>สร้างสรรค์และทดลองคุม Prompt ภาพถ่าย AI ระดับ 4K สไตล์ Cinematic</li>
+                                    <li>ติดตาม ค้นคว้า และวิเคราะห์เนื้อหาอนิเมะ/มังงะ (One Piece, Naruto)</li>
+                                    <li>ประกอบ ชิ้นส่วน จัดระเบียบเคเบิล และซ่อมบำรุงคอมพิวเตอร์ฮาร์ดแวร์</li>
+                                    <li>ศึกษาเทคโนโลยีบอร์ดสมองกลฝังตัวและนวัตกรรมใหม่ๆ บน GitHub</li>
+                                </ul>
+                            </div>
+
+                            <div class="profile-extra-card">
+                                <span class="profile-label text-[var(--accent)] font-bold flex items-center gap-1.5">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                                    เป้าหมายในอนาคต (Ultimate Goal)
+                                </span>
+                                <p class="text-xs text-[var(--muted)] mt-2 leading-relaxed">
+                                    มุ่งมั่นที่จะก้าวขึ้นเป็นผู้เชี่ยวชาญด้านวิศวกรรมเครือข่ายและการพัฒนาฮาร์ดแวร์ IoT ควบคู่ไปกับการทำดิจิทัลคอนเทนต์สร้างสรรค์ เพื่อนำนวัตกรรมเทคโนโลยีมาขับเคลื่อนและแก้ปัญหาหน้างานจริงอย่างมีประสิทธิภาพ
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="stats-grid grid grid-cols-4 gap-4 mt-12">
+                    <div class="stat-box"><div class="stat-num">3.37</div><div class="stat-label">เกรดเฉลี่ย</div></div>
+                    <div class="stat-box"><div class="stat-num">4+</div><div class="stat-label">โปรเจกต์หลัก</div></div>
+                    <div class="stat-box"><div class="stat-num">Creative</div><div class="stat-label">AI Art & Design</div></div>
+                    <div class="stat-box"><div class="stat-num">IoT</div><div class="stat-label">ESP32 Dev</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPECIALIZED FOCUS AREA -->
+        <section id="specialization" class="bg-[var(--bg2)] border-t border-[var(--border)] py-20">
+            <div class="max-w-5xl mx-auto px-8">
+                <div class="text-xs uppercase tracking-widest text-[var(--accent)] font-semibold mb-1">Core Philosophy</div>
+                <h2 class="text-2xl font-black mb-8">ความสนใจและความเชี่ยวชาญส่วนตัว</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="p-6 border border-[var(--border)] rounded-xl bg-[var(--card)]">
+                        <div class="text-xs font-mono text-[var(--accent2)] mb-2">[ 01 / HARDWARE & SPATIAL PLANNING ]</div>
+                        <h3 class="text-lg font-bold mb-2">การจัดการฮาร์ดแวร์และการจัดวางระบบ</h3>
+                        <p class="text-sm text-[var(--muted)] leading-relaxed">
+                            ผมมีความเชี่ยวชาญและใส่ใจเป็นพิเศษเกี่ยวกับการจัดการพื้นที่ติดตั้งอุปกรณ์ ไม่ว่าจะเป็นคอมพิวเตอร์ฮาร์ดแวร์ หรือเครื่องใช้ไฟฟ้าด้านเทคโนโลยี (เช่น ระบบทำความเย็น LENODI และตู้คอนโทรลบอร์ด) โดยคำนวณทิศทางการไหลเวียนอากาศ การหลีกเลี่ยงมุมอับข้างประตู และการกระจายพลังงานไฟฟ้าอย่างมีประสิทธิภาพ
+                        </p>
+                    </div>
+
+                    <div class="p-6 border border-[var(--border)] rounded-xl bg-[var(--card)]">
+                        <div class="text-xs font-mono text-[var(--accent2)] mb-2">[ 02 / DIGITAL ART & POP CULTURE ]</div>
+                        <h3 class="text-lg font-bold mb-2">ศิลปะดิจิทัลและแรงบันดาลใจจากอนิเมะ</h3>
+                        <p class="text-sm text-[var(--muted)] leading-relaxed">
+                            นอกเหนือจากงานวิศวกรรมคอมพิวเตอร์ ผมขับเคลื่อนจินตนาการด้วยความชอบในอนิเมะและมังงะชื่อดังอย่าง *One Piece* และ *Naruto* นำไปสู่การศึกษาเทคโนโลยี Generative AI เพื่อรังสรรค์ภาพเชิงศิลปะที่มีความคมชัดระดับ 4K โทนภาพสไตล์ Cinematic และการจัดองค์ประกอบภาพที่โดดเด่นและมีพลัง
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. EDUCATION SECTION -->
+        <section id="education" class="border-t border-b border-[var(--border)] py-24 target-section">
+            <div class="max-w-5xl mx-auto px-8">
+                <div class="section-label" style="font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: var(--font-m); margin-bottom: .5rem;">Educational Background</div>
+                <h2 class="text-2xl font-black mb-8">ประวัติการศึกษา</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="metric-card fade-up flex flex-col justify-between">
+                        <div>
+                            <span class="tag mb-3">ประถมศึกษา</span>
+                            <h3 class="text-base font-bold text-[var(--fg)] mt-3">โรงเรียนอนุบาลยะลา</h3>
+                            <p class="text-[var(--muted)] text-xs mt-2 leading-relaxed">ปูพื้นฐานการศึกษาทั่วไปและเริ่มค้นพบความสนใจในอุปกรณ์อิเล็กทรอนิกส์และคอมพิวเตอร์</p>
+                        </div>
+                        <div class="text-lg font-bold text-[var(--accent)] font-mono mt-6 pt-3 border-t border-[var(--border)]">ชั้น ป.1 — ป.6</div>
+                    </div>
+
+                    <div class="metric-card fade-up flex flex-col justify-between">
+                        <div>
+                            <span class="tag mb-3">มัธยมศึกษาตอนต้น</span>
+                            <h3 class="text-base font-bold text-[var(--fg)] mt-3">โรงเรียนคณะราษฎรบํารุง จังหวัดยะลา</h3>
+                            <p class="text-[var(--muted)] text-xs mt-2 leading-relaxed">มุ่งเน้นการคิดวิเคราะห์อย่างเป็นระบบ ขยายทักษะพื้นฐานด้านการคำนวณและวิทยาศาสตร์ประยุกต์</p>
+                        </div>
+                        <div class="text-lg font-bold text-[var(--accent)] font-mono mt-6 pt-3 border-t border-[var(--border)]">ชั้น ม.1 — ม.3</div>
+                    </div>
+
+                    <div class="metric-card fade-up flex flex-col justify-between" style="border-color: var(--accent);">
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <span class="tag" style="background: var(--accent-glow); color: var(--accent);">อาชีวศึกษา</span>
+                                <span class="flex h-2 w-2 relative">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                </span>
+                            </div>
+                            <h3 class="text-base font-bold text-[var(--fg)] mt-3">วิทยาลัยเทคนิคยะลา</h3>
+                            <p class="text-[var(--muted)] text-xs mt-2 leading-relaxed">เข้าเรียนสายวิชาชีพในแผนกเทคโนโลยีคอมพิวเตอร์ เจาะลึกโครงสร้างคอมพิวเตอร์ ไมโครคอนโทรลเลอร์ งานไอโอที และพัฒนาเว็บแอปพลิเคชัน</p>
+                        </div>
+                        <div class="text-lg font-bold text-[var(--accent2)] font-mono mt-6 pt-3 border-t border-[var(--border)]">ปวช.1 — ปัจจุบัน</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS SECTION -->
+        <section id="skills" class="max-w-5xl mx-auto px-8 py-24 target-section">
+            <div class="section-label" style="font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: var(--font-m); margin-bottom: .5rem;">สิ่งที่เรียนรู้มา</div>
+            <h2 class="text-2xl font-black mb-8">ทักษะและเครื่องมือ</h2>
+            <div class="skill-grid grid grid-cols-2 gap-8" id="skills-grid"></div>
+        </section>
+
+        <!-- 4. PROJECTS & DESIGN SECTION -->
+        <section id="work" class="bg-[var(--bg2)] border-t border-b border-[var(--border)] py-24 target-section">
+            <div class="max-w-5xl mx-auto px-8">
+                <div class="section-label" style="font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: var(--font-m); margin-bottom: .5rem;">ผลงานที่ทำมา</div>
+                <h2 class="text-2xl font-black mb-8">โปรเจกต์เทคโนโลยีคอมพิวเตอร์ & IoT</h2>
+                <div class="grid-projects grid grid-cols-1 md:grid-cols-2 gap-6 mb-16" id="projects-grid"></div>
+
+                <!-- SHOWCASE SECTION FOR DIGITAL ART & DESIGN -->
+                <div class="border-t border-[var(--border)] pt-12">
+                    <div class="section-label" style="font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: var(--font-m); margin-bottom: .5rem;">Creative & Digital Art Work</div>
+                    <h2 class="text-xl font-bold mb-8">ผลงานด้านกราฟิกดีไซน์ & AI Art</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="design-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT SECTION -->
+        <section id="contact" class="max-w-3xl mx-auto px-8 py-24 border-t border-[var(--border)] target-section">
+            <div class="section-label" style="font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: var(--font-m); margin-bottom: .5rem;">พร้อมคุยเสมอ</div>
+            <h2 class="text-2xl font-black mb-4">ช่องทางติดต่อ</h2>
+            <p class="text-[var(--muted)] text-sm mb-8">กำลังมองหาโอกาสฝึกงานในตำแหน่งเทคโนโลยีคอมพิวเตอร์ พัฒนาฮาร์ดแวร์ หรือบอร์ดสมองกล IoT ติดต่อพูดคุยรายละเอียดได้โดยตรงเลยครับ</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="contact-links"></div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-[var(--border)] py-8 px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-[var(--muted)] font-mono">
+            <span>2026 วรากร มณเฑียรทอง</span>
+            <span>เทคโนโลยีคอมพิวเตอร์, วิทยาลัยเทคนิคยะลา</span>
+        </footer>
+    </div>
+
+    <!-- ===== RIGHT SIDE NAVIGATION ===== -->
+    <nav class="nav-container" aria-label="Main navigation">
+        <span class="corner corner-tl"></span>
+        <span class="corner corner-bl"></span>
+
+        <div class="px-8 pb-6 border-b border-[var(--border)] flex justify-between items-center">
+            <a href="#home" class="logo">
+                <span class="logo-mark"></span>
+                W.DEV
+            </a>
+            <div class="font-mono text-[10px] text-[var(--muted)] tracking-wider" id="navTime">—:—</div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#home" class="nav-link active" data-section="home">
+                    <span class="num">01</span><span class="label">หน้าแรก & โปรไฟล์</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#education" class="nav-link" data-section="education">
+                    <span class="num">02</span><span class="label">ประวัติการศึกษา</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#skills" class="nav-link" data-section="skills">
+                    <span class="num">03</span><span class="label">ทักษะความรู้</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#work" class="nav-link" data-section="work">
+                    <span class="num">04</span><span class="label">โปรเจกต์ทั้งหมด</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#contact" class="nav-link" data-section="contact">
+                    <span class="num">05</span><span class="label">ช่องทางติดต่อ</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="px-8 pt-6 border-t border-[var(--border)]">
+            <div class="flex items-center gap-2 text-[10px] tracking-wider uppercase text-[var(--muted)] mb-4">
+                <span class="w-1.5 h-1.5 bg-[var(--accent)] rounded-full animate-pulse"></span>
+                <span>Yala, Thailand</span>
+            </div>
+            <div class="flex gap-2">
+                <a href="https://www.facebook.com/wrakon.monteantong" target="_blank" class="w-8 h-8 border border-[var(--border)] rounded flex items-center justify-center text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition text-xs font-mono">FB</a>
+                <a href="https://line.me/ti/p/~0994653172" target="_blank" class="w-8 h-8 border border-[var(--border)] rounded flex items-center justify-center text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition text-xs font-mono">LN</a>
+                <a href="mailto:wrakon1518@gmail.com" class="w-8 h-8 border border-[var(--border)] rounded flex items-center justify-center text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition text-xs font-mono">EM</a>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<script>
+// DATA INJECTIONS (ตัด Experience และ Certs เก่าทิ้ง 100%)
+const projects = [
+    { title:"เตียงเวรเปลวัดสัญญาณชีพอัจฉริยะ", desc:"โครงงานสิ่งประดิษฐ์นวัตกรรมระบบตรวจสอบและรายงานสัญญาณชีพผู้ป่วยอัตโนมัติผ่านเซนเซอร์ฮาร์ดแวร์ ส่งตรงเข้าสู่ระบบ IoT Dashboard ติดตามแบบ Real-time", tags:["ESP32","Sensors","IoT","Hardware Integration"], img:"https://picsum.photos/seed/vitalbed/600/340.jpg" },
+    { title:"ระบบควบคุมสิ่งแวดล้อมอัตโนมัติในห้องปฏิบัติการ", desc:"ออกแบบและติดตั้งวงจรควบคุมอุณหภูมิและความชื้นผ่านไมโครคอนโทรลเลอร์ พร้อมระบบแจ้งเตือนผ่านแอปพลิเคชันเมื่อค่าไฟฟ้าหรือสถานะทางฮาร์ดแวร์เกิดความผิดปกติ", tags:["Arduino","Microcontroller","Automation"], img:"https://picsum.photos/seed/labio/600/340.jpg" },
+    { title:"ระบบจัดการและมอนิเตอร์สถานะเครือข่ายคอมพิวเตอร์", desc:"พัฒนาโปรแกรมมอนิเตอร์ตรวจสอบสถานะการทำงานของคอมพิวเตอร์ภายในเครือข่ายจำลอง เพื่ออำนวยความสะดวกในการซ่อมบำรุงฮาร์ดแวร์ของแผนก", tags:["Python","Networking","SysAdmin"], img:"https://picsum.photos/seed/netmonitor/600/340.jpg" },
+    { title:"Portfolio ส่วนตัวแบบ Minimal Cyberpunk", desc:"เว็บไซต์จัดแสดงผลงานส่วนตัวและการพัฒนาฝีมือเชิงเทคโนโลยี ออกแบบด้วยสถาปัตยกรรม Grid Layout สองฝั่ง เน้นการใช้งานคลีนสายตาและตอบสนองลื่นไหล", tags:["HTML","Tailwind CSS","JavaScript"], img:"https://picsum.photos/seed/portsite/600/340.jpg" }
+];
+
+const designs = [
+    { title: "Commercial Graphic — ซื้อ-ขายปลอดภัย", desc: "แบนเนอร์กราฟิกเชิงพาณิชย์สำหรับระบบชำระเงินที่เน้นความโปร่งใส จัดเลย์เอาต์ข้อความคมชัดเด่นชัด พร้อมเน้นคำสั่งกระตุ้นการตัดสินใจด้วยปุ่ม สแกนจ่าย (Scan to Pay)", tags: ["Graphic Design", "UI Layout"], img: "https://picsum.photos/seed/securebuy/600/340.jpg" },
+    { title: "Luxury Brand Logo — อ้นเบญจศิลป์", desc: "การออกแบบและสร้างสรรค์อาร์ตเวิร์กโลโก้ประจำแบรนด์อัตลักษณ์ คุมโทนคู่สีเหลืองทองหรูหราสะท้อนความงดงามสไตล์โมเดิร์นคลาสสิก", tags: ["Logo Design", "Branding"], img: "https://picsum.photos/seed/aonlogo/600/340.jpg" },
+    { title: "AI Image Generation — Cinematic Art", desc: "ผลงานการ Prompt ประมวลผลภาพถ่ายความละเอียดสูงระดับ 4K สไตล์อาร์ตเวิร์กโฆษณาภาพยนตร์ฟอร์มยักษ์ คอนเซปต์ธีมจากอนิเมะวันพีซและนารูโตะ", tags: ["AI Art", "Midjourney", "Cinematic"], img: "https://picsum.photos/seed/aiartanime/600/340.jpg" }
+];
+
+const skills = {
+    "ด้านฮาร์ดแวร์ & ไอโอที": ["ประกอบและซ่อมบำรุง Hardware","ESP32 / ESP8266","Arduino Board","Raspberry Pi Architecture","การต่อวงจรควบคุมรีเลย์อิเล็กทรอนิกส์"],
+    "ภาษาคอมพิวเตอร์ & เว็บ": ["JavaScript","C / C++","Python","HTML5 / CSS3","Tailwind CSS","Node.js พื้นฐาน"],
+    "เครื่องมือและการทำงาน": ["Git / GitHub","Figma (UI Design)","VS Code","Linux OS Command line","AI Prompter Generating Art"]
+};
+
+const contacts = [
+    { label:"เบอร์โทรศัพท์", value:"0994653172", href:"tel:0994653172", icon:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>' },
+    { label:"อีเมล", value:"wrakon1518@gmail.com", href:"mailto:wrakon1518@gmail.com", icon:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>' },
+    { label:"Facebook", value:"Warakorn Monteantong", href:"https://www.facebook.com/wrakon.monteantong", icon:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>' },
+    { label:"LINE", value:"0994653172", href:"https://line.me/ti/p/~0994653172", icon:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1  8 8v.5z"/>' }
+];
+
+// RENDER PROCEDURES
+const pGrid = document.getElementById('projects-grid');
+projects.forEach((p, i) => {
+    const c = document.createElement('article');
+    c.className = 'card fade-up'; c.style.cssText = `overflow:hidden; transition-delay:${i*.05}s`;
+    c.innerHTML = `<div class="card-img" style="height:150px"><img src="${p.img}" alt="${p.title}" style="width:100%; height:100%; object-fit:cover" loading="lazy"></div>
+        <div style="padding:16px 18px 20px"><div style="display:flex; gap:4px; margin-bottom:8px; flex-wrap:wrap">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <h3 style="font-size:0.95rem; font-weight:700; line-height:1.4; margin-bottom:6px">${p.title}</h3>
+        <p style="color:var(--muted); font-size:.8rem; line-height:1.6; margin-bottom:12px">${p.desc}</p></div>`;
+    pGrid.appendChild(c);
+});
+
+const dGrid = document.getElementById('design-grid');
+designs.forEach((d, i) => {
+    const c = document.createElement('article');
+    c.className = 'card fade-up'; c.style.cssText = `overflow:hidden; transition-delay:${i*.05}s`;
+    c.innerHTML = `<div class="card-img" style="height:150px"><img src="${d.img}" alt="${d.title}" style="width:100%; height:100%; object-fit:cover" loading="lazy"></div>
+        <div style="padding:16px 18px 20px"><div style="display:flex; gap:4px; margin-bottom:8px; flex-wrap:wrap">${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <h3 style="font-size:0.95rem; font-weight:700; line-height:1.4; margin-bottom:6px">${d.title}</h3>
+        <p style="color:var(--muted); font-size:.8rem; line-height:1.6; margin-bottom:12px">${d.desc}</p></div>`;
+    dGrid.appendChild(c);
+});
+
+const sGrid = document.getElementById('skills-grid');
+Object.entries(skills).forEach(([cat, items], i) => {
+    const d = document.createElement('div'); d.className = 'fade-up'; d.style.cssText = `transition-delay:${i*.05}s`;
+    d.innerHTML = `<div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-family:var(--font-m); margin-bottom:.5rem">${cat}</div><div style="display:flex; flex-wrap:wrap; gap:6px">${items.map(s=>`<span class="tag" style="padding:4px 12px; font-size:.75rem">${s}</span>`).join('')}</div>`;
+    sGrid.appendChild(d);
+});
+
+const cLinks = document.getElementById('contact-links');
+contacts.forEach((c, i) => {
+    const a = document.createElement('a'); a.href = c.href; a.className = 'contact-link fade-up';
+    if(c.label !== "เบอร์โทรศัพท์" && c.label !== "อีเมล") a.target = "_blank";
+    a.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${c.icon}</svg><div><div style="font-size:.65rem; color:var(--muted); font-family:var(--font-m); text-transform:uppercase;">${c.label}</div><div style="font-size:.85rem; font-weight:500">${c.value}</div></div>`;
+    cLinks.appendChild(a);
+});
+
+// SYSTEM INTERACTIONS
+function updateTime() {
+    const now = new Date();
+    document.getElementById('navTime').textContent = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+}
+setInterval(updateTime, 1000); updateTime();
+
+const navContainer = document.querySelector('.nav-container');
+navContainer.addEventListener('mousemove', (e) => {
+    const rect = navContainer.getBoundingClientRect();
+    navContainer.style.background = `radial-gradient(circle 180px at ${e.clientX - rect.left}px ${e.clientY - rect.top}px, rgba(56, 189, 248, 0.08), rgba(10, 14, 23, 0.4) 70%), rgba(10, 14, 23, 0.4)`;
+});
+navContainer.addEventListener('mouseleave', () => navContainer.style.background = 'rgba(10, 14, 23, 0.4)');
+
+window.addEventListener('scroll', () => {
+    const s = document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress').style.width = (h > 0 ? (s / h) * 100 : 0) + '%';
+});
+
+// TYPEWRITER EFFECT
+const phrases = ["สวัสดีครับ ผมวรากร", "ปวส.1 เทคโนโลยีคอมพิวเตอร์ ยะลา", "ยินดีต้อนรับสู่ Portfolio ของผม"];
+let pIdx=0, cIdx=0, del=false; const twEl=document.getElementById('typewriter');
+function typewrite() {
+    const cur = phrases[pIdx];
+    if(!del) { twEl.textContent = cur.substring(0, cIdx+1); cIdx++; if(cIdx===cur.length) { setTimeout(()=>del=true, 2000); } setTimeout(typewrite, 90); }
+    else { twEl.textContent = cur.substring(0, cIdx-1); cIdx--; if(cIdx===0) { del=false; pIdx=(pIdx+1)%phrases.length; setTimeout(typewrite, 400); return; } setTimeout(typewrite, 40); }
+}
+setTimeout(typewrite, 500);
+
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('.target-section');
+
+navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        document.querySelector(targetId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+
+window.addEventListener('scroll', () => {
+    let current = 'home';
+    
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        // ใช้เงื่อนไขเดิมแต่เปลี่ยนมาเช็คกับ window.scrollY
+        if (window.scrollY >= sectionTop - 120) { current = section.getAttribute('id'); }
+    });
+
+    // เงื่อนไขเพิ่มเติม: ถ้าเลื่อนจนถึงขอบล่างสุดของหน้าจอแล้ว ให้เปลี่ยนไปหน้าสุดท้ายทันที
+    if ((window.innerHeight + Math.ceil(window.scrollY) + 5) >= document.documentElement.scrollHeight) {
+        current = sections[sections.length - 1].getAttribute('id');
+    }
+
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) { link.classList.add('active'); }
+    });
+});
+
+const themes = ['light', 'dark', 'rainbow'];
+function setTheme(n){ document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); }
+document.getElementById('theme-toggle').addEventListener('click', () => {
+    const c = document.documentElement.getAttribute('data-theme');
+    setTheme(themes[(themes.indexOf(c)+1)%themes.length]);
+});
+
+const obs = new IntersectionObserver(e => e.forEach(en => { if(en.isIntersecting) en.target.classList.add('vis') }), {threshold: 0.05});
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+const glow = document.getElementById('glow'); let gx=0, gy=0, tx=0, ty=0;
+document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; }, {passive:true});
+(function aG(){ gx += (tx - gx) * 0.06; gy += (ty - gy) * 0.06; glow.style.left = gx+'px'; glow.style.top = gy+'px'; requestAnimationFrame(aG) })();
+</script>
+</body>
+</html>
